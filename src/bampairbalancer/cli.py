@@ -19,6 +19,7 @@ def parse_args():
     p.add_argument("--mapq_strict", type=int, default=30, help="Strict MAPQ threshold (default: 30)")
     p.add_argument("--mapq_relaxed", type=int, default=0, help="Relaxed MAPQ threshold (default: 0)")
     p.add_argument("--log_every", type=int, default=2_000_000, help="Log progress every N records (default: 2,000,000)")
+    p.add_argument("-p", "--threads", type=int, default=1, help="htslib threads for BAM I/O (default: 1)")
     p.add_argument(
         "--fill_mode",
         choices=["relax", "repeat_tier1"],

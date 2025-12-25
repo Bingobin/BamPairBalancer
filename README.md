@@ -39,6 +39,7 @@ python -m bampairbalancer -i input.bam -o output.bam -n 100000 --fill_mode repea
 - `--mapq_strict`: Strict MAPQ threshold for Tier1 (default: 30)
 - `--mapq_relaxed`: Relaxed MAPQ threshold for Tier2/Tier3 (default: 0)
 - `--log_every`: Log progress every N records (default: 2,000,000)
+- `-p, --threads`: htslib threads for BAM I/O (default: 1)
 - `--fill_mode`: Fill strategy when Tier1 is insufficient (`relax` or `repeat_tier1`)
 - `--tier1_only`: Deprecated; use `--fill_mode repeat_tier1`
 - `-v, --verbose`: Increase log verbosity (`-v`, `-vv`)

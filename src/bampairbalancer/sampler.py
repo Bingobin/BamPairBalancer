@@ -171,9 +171,10 @@ def write_selected_reads(
     selected_set,
     log_every: int,
     logger,
+    threads: int,
 ):
-    bam = pysam.AlignmentFile(input_path, "rb")
-    out = pysam.AlignmentFile(output_path, "wb", template=bam)
+    bam = pysam.AlignmentFile(input_path, "rb", threads=threads)
+    out = pysam.AlignmentFile(output_path, "wb", template=bam, threads=threads)
 
     written_records = 0
     written_qnames = set()
@@ -209,7 +210,7 @@ def run_sampling(args, logger, rng):
     logger.info(f"MAPQ strict: {args.mapq_strict}, MAPQ relaxed: {args.mapq_relaxed}")
     logger.info("Pass1: scanning BAM to collect candidate pair IDs (qname) by tiers ...")
 
-    bam = pysam.AlignmentFile(args.input, "rb")
+    bam = pysam.AlignmentFile(args.input, "rb", threads=args.threads)
     pair_state, n_records, n_skipped_sec_supp = collect_pair_states(bam, args.log_every, logger)
     bam.close()
 
@@ -233,7 +234,7 @@ def run_sampling(args, logger, rng):
 
     logger.info("Pass2: writing selected reads to output BAM ...")
     written_qnames, written_records, _ = write_selected_reads(
-        args.input, args.output, selected_set, args.log_every, logger
+        args.input, args.output, selected_set, args.log_every, logger, args.threads
     )
 
     dt = time.time() - t0
